@@ -183,6 +183,8 @@ async fn build_connect_options(cfg: &ClusterNatsConfig) -> Result<ConnectOptions
     {
         static TLS_PROVIDER: std::sync::Once = std::sync::Once::new();
         TLS_PROVIDER.call_once(|| {
+            // Deprecated only for its lack of post-quantum key exchange; ring is the enabled provider.
+            #[allow(deprecated)]
             let _ = async_nats::rustls::crypto::ring::default_provider().install_default();
         });
     }
